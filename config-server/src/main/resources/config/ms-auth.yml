@@ -1,0 +1,3 @@
+jwt:
+  secret: HotelReservasSecretKey2024SuperSegura
+  expiration: 86400000

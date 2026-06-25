@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>backend — Complete Call Flow &amp; Architecture Documentation</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+:root {
+  --bg: #0f172a; --surface: #1e293b; --border: #334155;
+  --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+  --warn: #fbbf24; --err: #f87171; --ok: #34d399;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+h1 { font-size: 2.4rem; margin-bottom: 8px; background: linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h2 { font-size: 1.7rem; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 1.25rem; margin: 32px 0 12px; color: var(--accent); }
+h4 { font-size: 1.05rem; margin: 20px 0 8px; color: var(--warn); }
+p { margin: 8px 0; color: var(--muted); }
+.subtitle { color: var(--muted); font-size: 1.1rem; margin-bottom: 32px; }
+.mermaid { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 20px 0; overflow-x: auto; position: relative; }
+.mermaid.is-enhanced { padding: 0; overflow: hidden; min-height: 260px; }
+.mermaid-viewport { padding: 54px 24px 24px; overflow: hidden; cursor: grab; touch-action: none; min-height: 260px; }
+.mermaid-viewport.is-dragging { cursor: grabbing; }
+.mermaid-viewport svg { max-width: none !important; height: auto; transform-origin: 0 0; transition: transform 120ms ease; }
+.mermaid-toolbar { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; align-items: center; gap: 6px; padding: 6px; background: rgba(15,23,42,0.92); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+.mermaid-toolbar button, .mermaid-toolbar .zoom-level { height: 28px; min-width: 32px; border: 1px solid var(--border); border-radius: 6px; background: #1e293b; color: var(--text); font: 600 0.78rem system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; }
+.mermaid-toolbar button { cursor: pointer; }
+.mermaid-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+.mermaid-toolbar .zoom-level { min-width: 52px; color: var(--muted); background: transparent; }
+.call-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+.call-table th { background: #1a2744; color: var(--accent); text-align: left; padding: 10px 14px; border: 1px solid var(--border); }
+.call-table td { padding: 8px 14px; border: 1px solid var(--border); vertical-align: top; }
+.call-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.tag-async { background: #7c3aed33; color: #a78bfa; }
+.tag-class { background: #05966933; color: var(--ok); }
+.tag-func { background: #2563eb33; color: var(--accent); }
+.tag-cmd { background: #d9770633; color: var(--warn); }
+.tag-endpoint { background: #dc262633; color: var(--err); }
+.tag-hook { background: #db277733; color: #f472b6; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin: 16px 0; }
+.arrow-chain { font-family: 'Fira Code', monospace; font-size: 0.85rem; color: var(--accent); padding: 10px; background: rgba(56,189,248,0.06); border-radius: 6px; }
+code { font-family: 'Fira Code', 'Cascadia Code', monospace; background: rgba(255,255,255,0.06); padding: 1px 6px; border-radius: 3px; font-size: 0.88em; }
+ul, ol { margin: 8px 0 8px 24px; color: var(--muted); }
+li { margin: 4px 0; }
+a { color: var(--accent); }
+hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+.nav { position: sticky; top: 0; background: var(--bg); z-index: 10; padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.9rem; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+@media (max-width: 768px) { .container { padding: 16px; } h1 { font-size: 1.8rem; } }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>backend — Complete Call Flow &amp; Architecture Documentation</h1>
+<p class="subtitle">Generated from graphify knowledge graph: 218 nodes, 209 edges, 36 communities. Commit: unknown</p>
+
+<div class="nav">
+    <a href="#overview">Architecture Overview</a>
+    <a href="#extract-pipeline">Extraction Pipeline</a>
+    <a href="#serve-api">Serving API</a>
+</div>
+
+<!-- ====== Architecture Overview ====== -->
+<h2 id="overview">1. Architecture Overview</h2>
+
+<div class="mermaid">
+
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    EXTRACT_PIPELINE_5F350230("Extraction Pipeline<br/><small>182 nodes</small>")
+    class EXTRACT_PIPELINE_5F350230 module;
+    SERVE_API_35EC8E86("Serving API<br/><small>36 nodes</small>")
+    class SERVE_API_35EC8E86 module;
+    EXTRACT_PIPELINE_5F350230 -.-> SERVE_API_35EC8E86
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h4>Architecture Layers</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
+      <tr><td>Extraction Pipeline</td><td>182</td><td><code>2, 0, 4, 1, 30, 3, 5, 31, 7, 8, 10, 11, 32, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 33, 21, 22, 23, 24, 25, 26, 27, 28, 34</code></td></tr><tr><td>Serving API</td><td>36</td><td><code>6, 29, 35</code></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Core Flow</h4>
+    <div class="arrow-chain">Extraction Pipeline -&gt; Serving API</div>
+  </div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h4>Graph Report Highlights</h4>
+    <ul>
+      <li>218 nodes · 209 edges · 36 communities (7 shown, 29 thin omitted)</li>
+      <li>Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.8)</li>
+      <li>Token cost: 0 input · 0 output</li>
+      <li>1. `Flujo Completo del Proyecto — Hotel Reservas` - 13 edges</li>
+      <li>2. `FacturacionService` - 8 edges</li>
+      <li>3. `HabitacionController` - 8 edges</li>
+    </ul>
+  </div>
+</div>
+<hr>
+<!-- ====== 2. Extraction Pipeline ====== -->
+<h2 id="extract-pipeline">2. Extraction Pipeline</h2>
+<p>Extraction Pipeline groups implementation around com, hotel, reservas, auth, mostly in reservas/controller/ReservaController.java, reservas/service/ReservaService.java, facturacion/service/FacturacionService.java. This section covers 182 nodes and 174 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Extraction Pipeline (182 nodes, 174 edges)
+    subgraph extract_pipeline_gateway_config_JwtAuthenticatio_32a75202["gateway/config/JwtAuthenticationFilter.java"]
+        config_jwtauthenticationfilter_jwtauthentication_539862b0("JwtAuthenticationFilter<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
+        config_jwtauthenticationfilter_jwtauthentication_a615e78a("JwtAuthenticationFilter()<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
+        config_jwtauthenticationfilter_jwtauthentication_3ffbd1ff("filter()<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
+        config_jwtauthenticationfilter_jwtauthentication_2824e0c7("isPublicPath()<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
+        config_jwtauthenticationfilter_jwtauthentication_56f5a2ad("getOrder()<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
+    end
+    subgraph extract_pipeline_gateway_config_JwtUtil_java_f4c6a242["gateway/config/JwtUtil.java"]
+        config_jwtutil_jwtutil_603703c9("JwtUtil<br/><small>gateway/config/JwtUtil.java</small>")
+        config_jwtutil_jwtutil_getsigningkey_fe0fb2b9("getSigningKey()<br/><small>gateway/config/JwtUtil.java</small>")
+        config_jwtutil_jwtutil_validatetoken_3fc4be22("validateToken()<br/><small>gateway/config/JwtUtil.java</small>")
+    end
+    subgraph extract_pipeline_gateway_config_CorsConfig_java_bbc8a256["gateway/config/CorsConfig.java"]
+        config_corsconfig_corsconfig_8bb29382("CorsConfig<br/><small>gateway/config/CorsConfig.java</small>")
+        config_corsconfig_corsconfig_corswebfilter_e7c9b08b("corsWebFilter()<br/><small>gateway/config/CorsConfig.java</small>")
+    end
+    subgraph extract_pipeline_hotel_gateway_ApiGatewayApplica_ab53e367["hotel/gateway/ApiGatewayApplication.java"]
+        gateway_apigatewayapplication_apigatewayapplicat_ea707810("ApiGatewayApplication<br/><small>hotel/gateway/ApiGatewayApplication.java</small>")
+        gateway_apigatewayapplication_apigatewayapplicat_189b88b2("main()<br/><small>hotel/gateway/ApiGatewayApplication.java</small>")
+    end
+    controller_facturacioncontroller_facturacioncont_3d64f3f9("FacturacionController<br/><small>facturacion/controller/FacturacionController.java</small>")
+    service_facturacionservice_facturacionservice_dc947940("FacturacionService<br/><small>facturacion/service/FacturacionService.java</small>")
+    controller_habitacioncontroller_habitacioncontro_e765933b("HabitacionController<br/><small>habitaciones/controller/HabitacionController.java</small>")
+    service_habitacionservice_habitacionservice_c1e9294e("HabitacionService<br/><small>habitaciones/service/HabitacionService.java</small>")
+    controller_reservacontroller_reservacontroller_2bd7416b("ReservaController<br/><small>reservas/controller/ReservaController.java</small>")
+    service_reservaservice_reservaservice_0fe7b080("ReservaService<br/><small>reservas/service/ReservaService.java</small>")
+    gateway_apigatewayapplication_apigatewayapplicat_ea707810 -->|method| gateway_apigatewayapplication_apigatewayapplicat_189b88b2
+    config_corsconfig_corsconfig_8bb29382 -->|method| config_corsconfig_corsconfig_corswebfilter_e7c9b08b
+    config_jwtauthenticationfilter_jwtauthentication_539862b0 -->|method| config_jwtauthenticationfilter_jwtauthentication_a615e78a
+    config_jwtauthenticationfilter_jwtauthentication_539862b0 -->|method| config_jwtauthenticationfilter_jwtauthentication_3ffbd1ff
+    config_jwtauthenticationfilter_jwtauthentication_539862b0 -->|method| config_jwtauthenticationfilter_jwtauthentication_2824e0c7
+    config_jwtauthenticationfilter_jwtauthentication_539862b0 -->|method| config_jwtauthenticationfilter_jwtauthentication_56f5a2ad
+    config_jwtauthenticationfilter_jwtauthentication_3ffbd1ff -->|calls| config_jwtauthenticationfilter_jwtauthentication_2824e0c7
+    config_jwtutil_jwtutil_603703c9 -->|method| config_jwtutil_jwtutil_getsigningkey_fe0fb2b9
+    config_jwtutil_jwtutil_603703c9 -->|method| config_jwtutil_jwtutil_validatetoken_3fc4be22
+    config_jwtutil_jwtutil_getsigningkey_fe0fb2b9 -->|calls| config_jwtutil_jwtutil_validatetoken_3fc4be22
+    %% Omitted for readability: 164 nodes, 0 edges
+    class config_jwtauthenticationfilter_jwtauthentication_539862b0 klass;
+    class config_jwtauthenticationfilter_jwtauthentication_a615e78a function;
+    class config_jwtauthenticationfilter_jwtauthentication_3ffbd1ff function;
+    class config_jwtauthenticationfilter_jwtauthentication_2824e0c7 function;
+    class config_jwtauthenticationfilter_jwtauthentication_56f5a2ad function;
+    class config_jwtutil_jwtutil_603703c9 klass;
+    class config_jwtutil_jwtutil_getsigningkey_fe0fb2b9 function;
+    class config_jwtutil_jwtutil_validatetoken_3fc4be22 function;
+    class config_corsconfig_corsconfig_8bb29382 klass;
+    class config_corsconfig_corsconfig_corswebfilter_e7c9b08b function;
+    class gateway_apigatewayapplication_apigatewayapplicat_ea707810 api;
+    class gateway_apigatewayapplication_apigatewayapplicat_189b88b2 function;
+    class controller_facturacioncontroller_facturacioncont_3d64f3f9 klass;
+    class service_facturacionservice_facturacionservice_dc947940 klass;
+    class controller_habitacioncontroller_habitacioncontro_e765933b klass;
+    class service_habitacionservice_habitacionservice_c1e9294e klass;
+    class controller_reservacontroller_reservacontroller_2bd7416b klass;
+    class service_reservaservice_reservaservice_0fe7b080 klass;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>FacturacionClient.java</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td><span class="tag tag-cmd">Entry</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>FacturacionClient.java node in reservas/client/FacturacionClient.java.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>FacturacionClient</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td><span class="tag tag-cmd">Entry</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>cancelarFacturaPorReserva()</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small><br><code>generarFactura()</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td>FacturacionClient node in reservas/client/FacturacionClient.java.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>.generarFactura()</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>FacturacionClient</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.generarFactura() node in reservas/client/FacturacionClient.java.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>.cancelarFacturaPorReserva()</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>FacturacionClient</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small></td>
+  <td><code>cancelar()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.cancelarFacturaPorReserva() node in reservas/client/FacturacionClient.java.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>ReservaController.java</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>ReservaController.java node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>actualizarFechas()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small><br><code>buscarPorId()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small><br><code>cancelar()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small><br>+4 more</td>
+  <td>ReservaController node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>.crear()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><code>crearReserva()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.crear() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>.listarTodas()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.listarTodas() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>.listarActivas()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><code>listarPorEstado()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.listarActivas() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>.listarPorCliente()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-cmd">Entry</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.listarPorCliente() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>.buscarPorId()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.buscarPorId() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>.actualizarFechas()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.actualizarFechas() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>.cancelar()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.cancelar() node in reservas/controller/ReservaController.java.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>ReservaRepository.java</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>ReservaRepository.java node in reservas/repository/ReservaRepository.java.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>ReservaRepository</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>findByClienteUsername()</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small><br><code>findByEstado()</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td>ReservaRepository node in reservas/repository/ReservaRepository.java.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>.findByClienteUsername()</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td><span class="tag tag-cmd">Entry</span></td>
+  <td><code>ReservaRepository</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td><code>listarPorCliente()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.findByClienteUsername() node in reservas/repository/ReservaRepository.java.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>.findByEstado()</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaRepository</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small></td>
+  <td><code>listarPorEstado()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.findByEstado() node in reservas/repository/ReservaRepository.java.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>ReservaService.java</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>ReservaService.java node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>actualizarFechas()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br><code>buscarPorId()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br><code>cancelar()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br>+4 more</td>
+  <td>ReservaService node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>.crearReserva()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>crear()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small><br><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><code>buscarPorId()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.crearReserva() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>.listarTodas()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.listarTodas() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>.listarPorEstado()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>findByEstado()</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small><br><code>listarActivas()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small><br><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.listarPorEstado() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>.listarPorCliente()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-cmd">Entry</span></td>
+  <td><code>findByClienteUsername()</code><br><small style="color:var(--muted)">reservas/repository/ReservaRepository.java</small><br><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.listarPorCliente() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>.buscarPorId()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>crearReserva()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><code>actualizarFechas()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br><code>cancelar()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>.buscarPorId() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>.actualizarFechas()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>buscarPorId()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.actualizarFechas() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>.cancelar()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>buscarPorId()</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small><br><code>cancelarFacturaPorReserva()</code><br><small style="color:var(--muted)">reservas/client/FacturacionClient.java</small><br><code>ReservaService</code><br><small style="color:var(--muted)">reservas/service/ReservaService.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.cancelar() node in reservas/service/ReservaService.java.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>FacturacionController.java</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>FacturacionController.java node in facturacion/controller/FacturacionController.java.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>FacturacionController</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
+  <td><span class="tag tag-class">Class</span></td>
+  <td>External entry / no inbound edge</td>
+  <td><code>buscarPorReserva()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br><code>cancelar()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br><code>cancelarPorReserva()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br>+3 more</td>
+  <td>FacturacionController node in facturacion/controller/FacturacionController.java.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>.generar()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>FacturacionController</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
+  <td><code>generarFactura()</code><br><small style="color:var(--muted)">facturacion/service/FacturacionService.java</small></td>
+  <td>.generar() node in facturacion/controller/FacturacionController.java.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>.listarTodas()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
+  <td><span class="tag tag-func">Function</span></td>
+  <td><code>FacturacionController</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
+  <td>No direct outbound edge</td>
+  <td>.listarTodas() node in facturacion/controller/FacturacionController.java.</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>facturacion/service/FacturacionService.java</code></td><td>9 nodes</td></tr>
+<tr><td><code>habitaciones/controller/HabitacionController.java</code></td><td>9 nodes</td></tr>
+<tr><td><code>reservas/controller/ReservaController.java</code></td><td>9 nodes</td></tr>
+<tr><td><code>reservas/service/ReservaService.java</code></td><td>9 nodes</td></tr>
+<tr><td><code>facturacion/controller/FacturacionController.java</code></td><td>8 nodes</td></tr>
+<tr><td><code>habitaciones/service/HabitacionService.java</code></td><td>8 nodes</td></tr>
+<tr><td><code>gateway/config/JwtAuthenticationFilter.java</code></td><td>6 nodes</td></tr>
+<tr><td><code>auth/security/JwtUtil.java</code></td><td>6 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: method x85, contains x52, calls x9, imports x7. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<!-- ====== 3. Serving API ====== -->
+<h2 id="serve-api">3. Serving API</h2>
+<p>Serving API groups implementation around api, flow, curlsmd, codebash, mostly in API_FLOW_CURLS.md. This section covers 36 nodes and 35 internal edges; the diagram shows only representative relationships to stay readable.</p>
+
+<div class="mermaid">
+%%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
+flowchart LR
+    %% Section: Serving API (36 nodes, 35 edges)
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb("Flujo Completo del Proyecto — Hotel Res...<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec("3. Listar habitaciones disponibles<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_1_registrar_usuario_1678cd7b("1. Registrar usuario<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_2_iniciar_sesi_n_obtener_535276ac("2. Iniciar sesión (obtener JWT)<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_4_crear_reserva_ac41c71d("4. Crear reserva<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_5_generar_factura_706a5ccd("5. Generar factura<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c("6. Cobrar factura (marcar como PAGADA)<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b("8. Cancelar reserva (libera la habitaci...<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9("Resumen del flujo completo<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_variables_de_entorno_tile_a4758b47("Variables de entorno útiles<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31("3a. Crear habitación (admin)<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_7_ver_facturas_34844b74("7. Ver facturas<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_9_ver_reservas_por_client_f37e2493("9. Ver reservas por cliente<br/><small>API_FLOW_CURLS.md</small>")
+    api_flow_curls_md_cd24f2e5("API_FLOW_CURLS.md")
+    backend_api_flow_curls_arquitectura_950b27e1("Arquitectura<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_requisitos_2e7c3ece("Requisitos<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_codeblock_19_296dc85f("code:bash ( Para no estar pegando el t...<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_codeblock_12_210a1d90("code:bash (curl -s -X PATCH http://loca...<br/><small>API_FLOW_CURLS.md</small>")
+    api_flow_curls_md_cd24f2e5 -->|contains| backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_arquitectura_950b27e1
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_requisitos_2e7c3ece
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_1_registrar_usuario_1678cd7b
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_2_iniciar_sesi_n_obtener_535276ac
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_4_crear_reserva_ac41c71d
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_5_generar_factura_706a5ccd
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_7_ver_facturas_34844b74
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_9_ver_reservas_por_client_f37e2493
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9
+    backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec -->|contains| backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31
+    backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c -->|contains| backend_api_flow_curls_codeblock_12_210a1d90
+    backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9 -->|contains| backend_api_flow_curls_variables_de_entorno_tile_a4758b47
+    backend_api_flow_curls_variables_de_entorno_tile_a4758b47 -->|contains| backend_api_flow_curls_codeblock_19_296dc85f
+    %% Omitted for readability: 18 nodes, 0 edges
+    class backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb concept;
+    class backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec concept;
+    class backend_api_flow_curls_1_registrar_usuario_1678cd7b concept;
+    class backend_api_flow_curls_2_iniciar_sesi_n_obtener_535276ac concept;
+    class backend_api_flow_curls_4_crear_reserva_ac41c71d concept;
+    class backend_api_flow_curls_5_generar_factura_706a5ccd concept;
+    class backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c concept;
+    class backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b concept;
+    class backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9 concept;
+    class backend_api_flow_curls_variables_de_entorno_tile_a4758b47 concept;
+    class backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31 concept;
+    class backend_api_flow_curls_7_ver_facturas_34844b74 concept;
+    class backend_api_flow_curls_9_ver_reservas_por_client_f37e2493 concept;
+    class api_flow_curls_md_cd24f2e5 concept;
+    class backend_api_flow_curls_arquitectura_950b27e1 concept;
+    class backend_api_flow_curls_requisitos_2e7c3ece concept;
+    class backend_api_flow_curls_codeblock_19_296dc85f concept;
+    class backend_api_flow_curls_codeblock_12_210a1d90 concept;
+    classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
+    classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
+    classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
+    classDef klass fill:#064e3b,stroke:#34d399,color:#d1fae5,stroke-width:1px;
+    classDef ui fill:#831843,stroke:#f472b6,color:#fce7f3,stroke-width:1px;
+    classDef module fill:#172554,stroke:#60a5fa,color:#dbeafe,stroke-width:1px;
+    classDef test fill:#3f3f46,stroke:#a1a1aa,color:#f4f4f5,stroke-width:1px;
+    classDef concept fill:#292524,stroke:#a8a29e,color:#fafaf9,stroke-dasharray:4 3;
+    classDef function fill:#0f172a,stroke:#38bdf8,color:#e0f2fe,stroke-width:1px;
+</div>
+
+<h3>Call Details</h3>
+<table class="call-table">
+<tr>
+  <th style="width:5%">#</th>
+  <th style="width:28%">Node</th>
+  <th style="width:10%">Type</th>
+  <th style="width:17%">Caller</th>
+  <th style="width:20%">Callees</th>
+  <th style="width:20%">Description</th>
+</tr>
+<tr>
+  <td>1</td>
+  <td><code>API_FLOW_CURLS.md</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing API_FLOW_CURLS.md.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>Flujo Completo del Proyecto — Hotel Reservas</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Flujo Completo del Proyecto — Hotel Reservas.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>Arquitectura</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Arquitectura.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>Requisitos</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Requisitos.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>1. Registrar usuario</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 1. Registrar usuario.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td><code>code:bash (curl -s -X POST http://localhost:8080/api/auth/register \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s -X POST http://localhost:8080/api/auth/register \).</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td><code>code:json ({&quot;message&quot;:&quot;Usuario registrado exitosamente&quot;})</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ({&quot;message&quot;:&quot;Usuario registrado exitosamente&quot;}).</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td><code>2. Iniciar sesión (obtener JWT)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 2. Iniciar sesión (obtener JWT).</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td><code>code:bash (curl -s -X POST http://localhost:8080/api/auth/login \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s -X POST http://localhost:8080/api/auth/login \).</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td><code>code:json ({)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ({).</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td><code>4. Crear reserva</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 4. Crear reserva.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td><code>code:bash (curl -s -X POST http://localhost:8080/api/reservas \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s -X POST http://localhost:8080/api/reservas \).</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td><code>code:json ({)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ({).</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td><code>5. Generar factura</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 5. Generar factura.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td><code>code:bash (curl -s -X POST http://localhost:8080/api/facturacion/genera)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s -X POST http://localhost:8080/api/facturacion/genera).</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td><code>code:json ({)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ({).</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td><code>6. Cobrar factura (marcar como PAGADA)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 6. Cobrar factura (marcar como PAGADA).</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td><code>code:bash (curl -s -X PATCH http://localhost:8080/api/facturacion/1/cob)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s -X PATCH http://localhost:8080/api/facturacion/1/cob).</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td><code>code:json ({)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ({).</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td><code>7. Ver facturas</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 7. Ver facturas.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td><code>code:bash (curl -s http://localhost:8080/api/facturacion \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/facturacion \).</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>8. Cancelar reserva (libera la habitación y cancela factura)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 8. Cancelar reserva (libera la habitación y cancela factura).</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>code:bash (curl -s -X PATCH http://localhost:8080/api/reservas/1/cancel)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s -X PATCH http://localhost:8080/api/reservas/1/cancel).</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td><code>code:json ({)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ({).</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td><code>9. Ver reservas por cliente</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 9. Ver reservas por cliente.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td><code>code:bash (curl -s http://localhost:8080/api/reservas/cliente/cliente1 )</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/reservas/cliente/cliente1 ).</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td><code>3. Listar habitaciones disponibles</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 3. Listar habitaciones disponibles.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td><code>code:bash (curl -s http://localhost:8080/api/habitaciones/disponibles \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/habitaciones/disponibles \).</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td><code>code:json ([)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:json ([).</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td><code>3a. Crear habitación (admin)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing 3a. Crear habitación (admin).</td>
+</tr>
+</table>
+
+<div class="grid">
+  <div class="card">
+    <h4>Key Files</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><th>File</th><th>Coverage</th></tr>
+      <tr><td><code>API_FLOW_CURLS.md</code></td><td>36 nodes</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Design Notes</h4>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x35. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+  </div>
+</div>
+<hr>
+
+<h2 id="stats">Project Statistics</h2>
+
+<div class="grid">
+  <div class="card">
+    <h4>Graph</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><td>Nodes</td><td>218</td></tr>
+      <tr><td>Edges</td><td>209</td></tr>
+      <tr><td>Hyperedges</td><td>0</td></tr>
+      <tr><td>Communities</td><td>36</td></tr>
+      <tr><td>Documented Sections</td><td>2</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>Edge Confidence</h4>
+    <table style="width:100%;font-size:0.85rem;">
+      <tr><td>EXTRACTED</td><td>191</td></tr>
+      <tr><td>INFERRED</td><td>18</td></tr>
+      <tr><td>AMBIGUOUS</td><td>0</td></tr>
+    </table>
+  </div>
+</div>
+
+<div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
+  <p>backend — Architecture Documentation</p>
+  <p>Generated: 2026-06-25 19:12 UTC · graphify callflow-html</p>
+</div>
+
+</div><!-- .container -->
+
+<script>
+(function () {
+  const mermaidConfig = {
+    startOnLoad: false,
+    theme: 'dark',
+    securityLevel: 'loose',
+    flowchart: { htmlLabels: true, useMaxWidth: true },
+    themeVariables: {
+      primaryColor: '#1e293b',
+      primaryTextColor: '#e2e8f0',
+      primaryBorderColor: '#38bdf8',
+      secondaryColor: '#0f172a',
+      tertiaryColor: '#334155',
+      lineColor: '#64748b',
+      textColor: '#e2e8f0',
+    }
+  };
+
+  mermaid.initialize(mermaidConfig);
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function enhanceMermaidDiagrams() {
+    document.querySelectorAll('.mermaid').forEach((container) => {
+      if (container.dataset.zoomReady === 'true') return;
+      const svg = container.querySelector('svg');
+      if (!svg) return;
+
+      container.dataset.zoomReady = 'true';
+      container.classList.add('is-enhanced');
+
+      const viewport = document.createElement('div');
+      viewport.className = 'mermaid-viewport';
+      svg.parentNode.insertBefore(viewport, svg);
+      viewport.appendChild(svg);
+
+      const toolbar = document.createElement('div');
+      toolbar.className = 'mermaid-toolbar';
+      toolbar.innerHTML = [
+        '<button type="button" data-action="zoom-out" title="Zoom out">-</button>',
+        '<span class="zoom-level" data-role="level">100%</span>',
+        '<button type="button" data-action="zoom-in" title="Zoom in">+</button>',
+        '<button type="button" data-action="fit" title="Fit width">Fit</button>',
+        '<button type="button" data-action="reset" title="Reset view">Reset</button>'
+      ].join('');
+      container.insertBefore(toolbar, viewport);
+
+      const state = { scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0, originX: 0, originY: 0 };
+      const level = toolbar.querySelector('[data-role="level"]');
+
+      function applyTransform() {
+        svg.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.scale})`;
+        level.textContent = `${Math.round(state.scale * 100)}%`;
+      }
+
+      function zoomBy(delta) {
+        state.scale = clamp(state.scale + delta, 0.25, 3);
+        applyTransform();
+      }
+
+      function reset() {
+        state.scale = 1;
+        state.x = 0;
+        state.y = 0;
+        applyTransform();
+      }
+
+      function fitWidth() {
+        const rawWidth = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width
+          ? svg.viewBox.baseVal.width
+          : svg.getBoundingClientRect().width / state.scale;
+        if (!rawWidth) {
+          reset();
+          return;
+        }
+        state.scale = clamp((viewport.clientWidth - 48) / rawWidth, 0.25, 1.4);
+        state.x = 0;
+        state.y = 0;
+        applyTransform();
+      }
+
+      toolbar.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const action = button.dataset.action;
+        if (action === 'zoom-in') zoomBy(0.15);
+        if (action === 'zoom-out') zoomBy(-0.15);
+        if (action === 'fit') fitWidth();
+        if (action === 'reset') reset();
+      });
+
+      viewport.addEventListener('wheel', (event) => {
+        if (!event.ctrlKey && !event.metaKey) return;
+        event.preventDefault();
+        zoomBy(event.deltaY < 0 ? 0.1 : -0.1);
+      }, { passive: false });
+
+      viewport.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        state.dragging = true;
+        state.startX = event.clientX;
+        state.startY = event.clientY;
+        state.originX = state.x;
+        state.originY = state.y;
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture(event.pointerId);
+      });
+
+      viewport.addEventListener('pointermove', (event) => {
+        if (!state.dragging) return;
+        state.x = state.originX + event.clientX - state.startX;
+        state.y = state.originY + event.clientY - state.startY;
+        applyTransform();
+      });
+
+      function endDrag(event) {
+        if (!state.dragging) return;
+        state.dragging = false;
+        viewport.classList.remove('is-dragging');
+        if (viewport.hasPointerCapture(event.pointerId)) {
+          viewport.releasePointerCapture(event.pointerId);
+        }
+      }
+
+      viewport.addEventListener('pointerup', endDrag);
+      viewport.addEventListener('pointercancel', endDrag);
+      applyTransform();
+    });
+  }
+
+  function renderMermaid() {
+    const result = mermaid.run
+      ? mermaid.run({ querySelector: '.mermaid' })
+      : Promise.resolve();
+    Promise.resolve(result)
+      .then(enhanceMermaidDiagrams)
+      .catch((error) => {
+        console.error('Mermaid render failed:', error);
+        enhanceMermaidDiagrams();
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderMermaid);
+  } else {
+    renderMermaid();
+  }
+})();
+</script>
+
+</body>
+</html>

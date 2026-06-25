@@ -1,0 +1,6 @@
+com\hotel\habitaciones\model\Habitacion.class
+com\hotel\habitaciones\repository\HabitacionRepository.class
+com\hotel\habitaciones\controller\HabitacionController.class
+com\hotel\habitaciones\exception\GlobalExceptionHandler.class
+com\hotel\habitaciones\HabitacionesApplication.class
+com\hotel\habitaciones\service\HabitacionService.class

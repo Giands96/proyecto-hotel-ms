@@ -1,0 +1,4 @@
+com\hotel\notificaciones\config\RabbitMQConfig.class
+com\hotel\notificaciones\consumer\ReservaConsumer.class
+com\hotel\notificaciones\exception\GlobalExceptionHandler.class
+com\hotel\notificaciones\NotificacionesApplication.class

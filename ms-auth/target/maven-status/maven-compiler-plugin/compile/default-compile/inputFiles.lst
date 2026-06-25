@@ -1,0 +1,11 @@
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\AuthApplication.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\controller\AuthController.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\dto\AuthResponse.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\dto\LoginRequest.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\dto\RegisterRequest.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\exception\GlobalExceptionHandler.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\model\Usuario.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\repository\UsuarioRepository.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\security\JwtUtil.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\security\SecurityConfig.java
+C:\Users\User\Downloads\hotel-reservas-v2-completo\backend\ms-auth\src\main\java\com\hotel\auth\service\AuthService.java

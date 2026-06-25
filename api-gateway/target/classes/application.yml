@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: ms-auth
+              uri: lb://MS-AUTH
+              predicates:
+                - Path=/api/auth/**
+
+            - id: ms-habitaciones
+              uri: lb://MS-HABITACIONES
+              predicates:
+                - Path=/api/habitaciones/**
+
+            - id: ms-reservas
+              uri: lb://MS-RESERVAS
+              predicates:
+                - Path=/api/reservas/**
+
+            - id: ms-facturacion
+              uri: lb://MS-FACTURACION
+              predicates:
+                - Path=/api/facturacion/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    hostname: ${HOSTNAME:localhost}
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: ${MANAGEMENT_ZIPKIN_TRACING_ENDPOINT:http://localhost:9411/api/v2/spans}
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,gateway
+
+  endpoint:
+    gateway:
+      access: read-only

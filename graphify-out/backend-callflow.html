@@ -60,7 +60,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 <div class="container">
 
 <h1>backend — Complete Call Flow &amp; Architecture Documentation</h1>
-<p class="subtitle">Generated from graphify knowledge graph: 218 nodes, 209 edges, 36 communities. Commit: unknown</p>
+<p class="subtitle">Generated from graphify knowledge graph: 260 nodes, 261 edges, 39 communities. Commit: 46a0f6c</p>
 
 <div class="nav">
     <a href="#overview">Architecture Overview</a>
@@ -75,9 +75,9 @@ hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
 
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    EXTRACT_PIPELINE_5F350230("Extraction Pipeline<br/><small>182 nodes</small>")
+    EXTRACT_PIPELINE_5F350230("Extraction Pipeline<br/><small>214 nodes</small>")
     class EXTRACT_PIPELINE_5F350230 module;
-    SERVE_API_35EC8E86("Serving API<br/><small>36 nodes</small>")
+    SERVE_API_35EC8E86("Serving API<br/><small>46 nodes</small>")
     class SERVE_API_35EC8E86 module;
     EXTRACT_PIPELINE_5F350230 -.-> SERVE_API_35EC8E86
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
@@ -96,7 +96,7 @@ flowchart LR
     <h4>Architecture Layers</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>Layer</th><th>Nodes</th><th>Communities</th></tr>
-      <tr><td>Extraction Pipeline</td><td>182</td><td><code>2, 0, 4, 1, 30, 3, 5, 31, 7, 8, 10, 11, 32, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 33, 21, 22, 23, 24, 25, 26, 27, 28, 34</code></td></tr><tr><td>Serving API</td><td>36</td><td><code>6, 29, 35</code></td></tr>
+      <tr><td>Extraction Pipeline</td><td>214</td><td><code>2, 0, 1, 4, 30, 3, 31, 5, 32, 35, 7, 8, 10, 11, 36, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 33, 37, 21, 22, 23, 24, 25, 26, 27, 28, 34, 38</code></td></tr><tr><td>Serving API</td><td>46</td><td><code>6, 29</code></td></tr>
     </table>
   </div>
   <div class="card">
@@ -108,24 +108,24 @@ flowchart LR
   <div class="card">
     <h4>Graph Report Highlights</h4>
     <ul>
-      <li>218 nodes · 209 edges · 36 communities (7 shown, 29 thin omitted)</li>
-      <li>Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.8)</li>
+      <li>260 nodes · 261 edges · 39 communities (8 shown, 31 thin omitted)</li>
+      <li>Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.8)</li>
       <li>Token cost: 0 input · 0 output</li>
-      <li>1. `Flujo Completo del Proyecto — Hotel Reservas` - 13 edges</li>
-      <li>2. `FacturacionService` - 8 edges</li>
-      <li>3. `HabitacionController` - 8 edges</li>
+      <li>1. `Flujo Completo del Proyecto — Hotel Reservas` - 14 edges</li>
+      <li>2. `FacturacionService` - 9 edges</li>
+      <li>3. `FacturacionController` - 8 edges</li>
     </ul>
   </div>
 </div>
 <hr>
 <!-- ====== 2. Extraction Pipeline ====== -->
 <h2 id="extract-pipeline">2. Extraction Pipeline</h2>
-<p>Extraction Pipeline groups implementation around com, hotel, reservas, auth, mostly in reservas/controller/ReservaController.java, reservas/service/ReservaService.java, facturacion/service/FacturacionService.java. This section covers 182 nodes and 174 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Extraction Pipeline groups implementation around com, hotel, reservas, auth, mostly in facturacion/service/FacturacionService.java, reservas/controller/ReservaController.java, reservas/service/ReservaService.java. This section covers 214 nodes and 209 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Extraction Pipeline (182 nodes, 174 edges)
+    %% Section: Extraction Pipeline (214 nodes, 209 edges)
     subgraph extract_pipeline_gateway_config_JwtAuthenticatio_32a75202["gateway/config/JwtAuthenticationFilter.java"]
         config_jwtauthenticationfilter_jwtauthentication_539862b0("JwtAuthenticationFilter<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
         config_jwtauthenticationfilter_jwtauthentication_a615e78a("JwtAuthenticationFilter()<br/><small>gateway/config/JwtAuthenticationFilter.java</small>")
@@ -136,7 +136,7 @@ flowchart LR
     subgraph extract_pipeline_gateway_config_JwtUtil_java_f4c6a242["gateway/config/JwtUtil.java"]
         config_jwtutil_jwtutil_603703c9("JwtUtil<br/><small>gateway/config/JwtUtil.java</small>")
         config_jwtutil_jwtutil_getsigningkey_fe0fb2b9("getSigningKey()<br/><small>gateway/config/JwtUtil.java</small>")
-        config_jwtutil_jwtutil_validatetoken_3fc4be22("validateToken()<br/><small>gateway/config/JwtUtil.java</small>")
+        config_jwtutil_jwtutil_extractclaims_c116e5c6("extractClaims()<br/><small>gateway/config/JwtUtil.java</small>")
     end
     subgraph extract_pipeline_gateway_config_CorsConfig_java_bbc8a256["gateway/config/CorsConfig.java"]
         config_corsconfig_corsconfig_8bb29382("CorsConfig<br/><small>gateway/config/CorsConfig.java</small>")
@@ -160,9 +160,9 @@ flowchart LR
     config_jwtauthenticationfilter_jwtauthentication_539862b0 -->|method| config_jwtauthenticationfilter_jwtauthentication_56f5a2ad
     config_jwtauthenticationfilter_jwtauthentication_3ffbd1ff -->|calls| config_jwtauthenticationfilter_jwtauthentication_2824e0c7
     config_jwtutil_jwtutil_603703c9 -->|method| config_jwtutil_jwtutil_getsigningkey_fe0fb2b9
-    config_jwtutil_jwtutil_603703c9 -->|method| config_jwtutil_jwtutil_validatetoken_3fc4be22
-    config_jwtutil_jwtutil_getsigningkey_fe0fb2b9 -->|calls| config_jwtutil_jwtutil_validatetoken_3fc4be22
-    %% Omitted for readability: 164 nodes, 0 edges
+    config_jwtutil_jwtutil_603703c9 -->|method| config_jwtutil_jwtutil_extractclaims_c116e5c6
+    config_jwtutil_jwtutil_getsigningkey_fe0fb2b9 -->|calls| config_jwtutil_jwtutil_extractclaims_c116e5c6
+    %% Omitted for readability: 196 nodes, 0 edges
     class config_jwtauthenticationfilter_jwtauthentication_539862b0 klass;
     class config_jwtauthenticationfilter_jwtauthentication_a615e78a function;
     class config_jwtauthenticationfilter_jwtauthentication_3ffbd1ff function;
@@ -170,7 +170,7 @@ flowchart LR
     class config_jwtauthenticationfilter_jwtauthentication_56f5a2ad function;
     class config_jwtutil_jwtutil_603703c9 klass;
     class config_jwtutil_jwtutil_getsigningkey_fe0fb2b9 function;
-    class config_jwtutil_jwtutil_validatetoken_3fc4be22 function;
+    class config_jwtutil_jwtutil_extractclaims_c116e5c6 function;
     class config_corsconfig_corsconfig_8bb29382 klass;
     class config_corsconfig_corsconfig_corswebfilter_e7c9b08b function;
     class gateway_apigatewayapplication_apigatewayapplicat_ea707810 api;
@@ -287,7 +287,7 @@ flowchart LR
   <td><code>.buscarPorId()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
   <td><span class="tag tag-func">Function</span></td>
   <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
-  <td>No direct outbound edge</td>
+  <td><code>cancelar()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
   <td>.buscarPorId() node in reservas/controller/ReservaController.java.</td>
 </tr>
 <tr>
@@ -302,7 +302,7 @@ flowchart LR
   <td>13</td>
   <td><code>.cancelar()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
   <td><span class="tag tag-func">Function</span></td>
-  <td><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
+  <td><code>buscarPorId()</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small><br><code>ReservaController</code><br><small style="color:var(--muted)">reservas/controller/ReservaController.java</small></td>
   <td>No direct outbound edge</td>
   <td>.cancelar() node in reservas/controller/ReservaController.java.</td>
 </tr>
@@ -423,7 +423,7 @@ flowchart LR
   <td><code>FacturacionController</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small></td>
   <td><span class="tag tag-class">Class</span></td>
   <td>External entry / no inbound edge</td>
-  <td><code>buscarPorReserva()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br><code>cancelar()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br><code>cancelarPorReserva()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br>+3 more</td>
+  <td><code>buscarPorReserva()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br><code>cancelar()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br><code>cancelarPorReserva()</code><br><small style="color:var(--muted)">facturacion/controller/FacturacionController.java</small><br>+4 more</td>
   <td>FacturacionController node in facturacion/controller/FacturacionController.java.</td>
 </tr>
 <tr>
@@ -449,52 +449,49 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>facturacion/service/FacturacionService.java</code></td><td>9 nodes</td></tr>
+      <tr><td><code>facturacion/service/FacturacionService.java</code></td><td>10 nodes</td></tr>
+<tr><td><code>facturacion/controller/FacturacionController.java</code></td><td>9 nodes</td></tr>
 <tr><td><code>habitaciones/controller/HabitacionController.java</code></td><td>9 nodes</td></tr>
 <tr><td><code>reservas/controller/ReservaController.java</code></td><td>9 nodes</td></tr>
 <tr><td><code>reservas/service/ReservaService.java</code></td><td>9 nodes</td></tr>
-<tr><td><code>facturacion/controller/FacturacionController.java</code></td><td>8 nodes</td></tr>
 <tr><td><code>habitaciones/service/HabitacionService.java</code></td><td>8 nodes</td></tr>
-<tr><td><code>gateway/config/JwtAuthenticationFilter.java</code></td><td>6 nodes</td></tr>
-<tr><td><code>auth/security/JwtUtil.java</code></td><td>6 nodes</td></tr>
+<tr><td><code>gateway/config/JwtUtil.java</code></td><td>7 nodes</td></tr>
+<tr><td><code>auth/security/JwtUtil.java</code></td><td>7 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: method x85, contains x52, calls x9, imports x7. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: method x103, contains x60, calls x16, imports x7. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
 
 <!-- ====== 3. Serving API ====== -->
 <h2 id="serve-api">3. Serving API</h2>
-<p>Serving API groups implementation around api, flow, curlsmd, codebash, mostly in API_FLOW_CURLS.md. This section covers 36 nodes and 35 internal edges; the diagram shows only representative relationships to stay readable.</p>
+<p>Serving API groups implementation around api, flow, curlsmd, codebash, mostly in API_FLOW_CURLS.md. This section covers 46 nodes and 52 internal edges; the diagram shows only representative relationships to stay readable.</p>
 
 <div class="mermaid">
 %%{init: {"theme": "dark", "themeVariables": {"fontSize": "15.0px", "fontFamily": "Segoe UI, system-ui, sans-serif", "primaryColor": "#1e293b", "primaryTextColor": "#e2e8f0", "primaryBorderColor": "#38bdf8", "secondaryColor": "#0f172a", "tertiaryColor": "#334155", "lineColor": "#64748b", "textColor": "#e2e8f0"}, "flowchart": {"htmlLabels": true, "curve": "basis", "nodeSpacing": 48, "rankSpacing": 64, "padding": 14, "diagramPadding": 10, "useMaxWidth": true}}}%%
 flowchart LR
-    %% Section: Serving API (36 nodes, 35 edges)
+    %% Section: Serving API (46 nodes, 52 edges)
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb("Flujo Completo del Proyecto — Hotel Res...<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_plan_para_frontend_con_ro_51910a4a("Plan para frontend con roles<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec("3. Listar habitaciones disponibles<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_7_ver_facturas_34844b74("7. Ver facturas<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_1_registrar_usuario_1678cd7b("1. Registrar usuario<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_2_iniciar_sesi_n_obtener_535276ac("2. Iniciar sesión (obtener JWT)<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b("8. Cancelar reserva (libera la habitaci...<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_variables_de_entorno_tile_a4758b47("Variables de entorno útiles<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9("Resumen del flujo completo<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_4_crear_reserva_ac41c71d("4. Crear reserva<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_5_generar_factura_706a5ccd("5. Generar factura<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c("6. Cobrar factura (marcar como PAGADA)<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b("8. Cancelar reserva (libera la habitaci...<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9("Resumen del flujo completo<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_variables_de_entorno_tile_a4758b47("Variables de entorno útiles<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31("3a. Crear habitación (admin)<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_7_ver_facturas_34844b74("7. Ver facturas<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_9_ver_reservas_por_client_f37e2493("9. Ver reservas por cliente<br/><small>API_FLOW_CURLS.md</small>")
-    api_flow_curls_md_cd24f2e5("API_FLOW_CURLS.md")
-    backend_api_flow_curls_arquitectura_950b27e1("Arquitectura<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_requisitos_2e7c3ece("Requisitos<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_codeblock_19_296dc85f("code:bash ( Para no estar pegando el t...<br/><small>API_FLOW_CURLS.md</small>")
-    backend_api_flow_curls_codeblock_12_210a1d90("code:bash (curl -s -X PATCH http://loca...<br/><small>API_FLOW_CURLS.md</small>")
-    api_flow_curls_md_cd24f2e5 -->|contains| backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb
-    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_arquitectura_950b27e1
-    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_requisitos_2e7c3ece
+    backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31("3a. Crear habitación (admin)<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_admin_ver_todas_las_factu_70f4db7f("Admin: ver todas las facturas<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_cliente_ver_mis_facturas_57b7972a("Cliente: ver mis facturas<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_feigninternalauthconfig_71e0ce64("FeignInternalAuthConfig<br/><small>API_FLOW_CURLS.md</small>")
+    backend_api_flow_curls_codeblock_19_296dc85f("code:bash (curl -s -X PATCH http://loca...<br/><small>API_FLOW_CURLS.md</small>")
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_1_registrar_usuario_1678cd7b
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_2_iniciar_sesi_n_obtener_535276ac
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec
@@ -502,32 +499,36 @@ flowchart LR
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_5_generar_factura_706a5ccd
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_7_ver_facturas_34844b74
+    backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_plan_para_frontend_con_ro_51910a4a
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_9_ver_reservas_por_client_f37e2493
     backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb -->|contains| backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9
     backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec -->|contains| backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31
-    backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c -->|contains| backend_api_flow_curls_codeblock_12_210a1d90
+    backend_api_flow_curls_7_ver_facturas_34844b74 -->|contains| backend_api_flow_curls_cliente_ver_mis_facturas_57b7972a
+    backend_api_flow_curls_7_ver_facturas_34844b74 -->|contains| backend_api_flow_curls_admin_ver_todas_las_factu_70f4db7f
+    backend_api_flow_curls_plan_para_frontend_con_ro_51910a4a -->|contains| backend_api_flow_curls_feigninternalauthconfig_71e0ce64
+    backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b -->|contains| backend_api_flow_curls_codeblock_19_296dc85f
+    backend_api_flow_curls_codeblock_19_296dc85f -->|contains| backend_api_flow_curls_variables_de_entorno_tile_a4758b47
     backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9 -->|contains| backend_api_flow_curls_variables_de_entorno_tile_a4758b47
-    backend_api_flow_curls_variables_de_entorno_tile_a4758b47 -->|contains| backend_api_flow_curls_codeblock_19_296dc85f
-    %% Omitted for readability: 18 nodes, 0 edges
+    %% Omitted for readability: 28 nodes, 0 edges
     class backend_api_flow_curls_flujo_completo_del_proyec_ba5fbbfb concept;
+    class backend_api_flow_curls_plan_para_frontend_con_ro_51910a4a concept;
     class backend_api_flow_curls_3_listar_habitaciones_dis_3c3142ec concept;
+    class backend_api_flow_curls_7_ver_facturas_34844b74 concept;
     class backend_api_flow_curls_1_registrar_usuario_1678cd7b concept;
     class backend_api_flow_curls_2_iniciar_sesi_n_obtener_535276ac concept;
+    class backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b concept;
+    class backend_api_flow_curls_variables_de_entorno_tile_a4758b47 concept;
+    class backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9 concept;
     class backend_api_flow_curls_4_crear_reserva_ac41c71d concept;
     class backend_api_flow_curls_5_generar_factura_706a5ccd concept;
     class backend_api_flow_curls_6_cobrar_factura_marcar_c_7dab523c concept;
-    class backend_api_flow_curls_8_cancelar_reserva_libera_da9d004b concept;
-    class backend_api_flow_curls_resumen_del_flujo_complet_6b1c11f9 concept;
-    class backend_api_flow_curls_variables_de_entorno_tile_a4758b47 concept;
-    class backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31 concept;
-    class backend_api_flow_curls_7_ver_facturas_34844b74 concept;
     class backend_api_flow_curls_9_ver_reservas_por_client_f37e2493 concept;
-    class api_flow_curls_md_cd24f2e5 concept;
-    class backend_api_flow_curls_arquitectura_950b27e1 concept;
-    class backend_api_flow_curls_requisitos_2e7c3ece concept;
+    class backend_api_flow_curls_3a_crear_habitaci_n_admin_5314cd31 concept;
+    class backend_api_flow_curls_admin_ver_todas_las_factu_70f4db7f concept;
+    class backend_api_flow_curls_cliente_ver_mis_facturas_57b7972a concept;
+    class backend_api_flow_curls_feigninternalauthconfig_71e0ce64 concept;
     class backend_api_flow_curls_codeblock_19_296dc85f concept;
-    class backend_api_flow_curls_codeblock_12_210a1d90 concept;
     classDef entry fill:#422006,stroke:#fbbf24,color:#fde68a,stroke-width:1px;
     classDef api fill:#450a0a,stroke:#f87171,color:#fee2e2,stroke-width:1px;
     classDef async fill:#2e1065,stroke:#a78bfa,color:#ede9fe,stroke-width:1px;
@@ -711,6 +712,30 @@ flowchart LR
 </tr>
 <tr>
   <td>21</td>
+  <td><code>Cliente: ver mis facturas</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Cliente: ver mis facturas.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td><code>code:bash (curl -s http://localhost:8080/api/facturacion/mis-facturas \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/facturacion/mis-facturas \).</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td><code>Admin: ver todas las facturas</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><span class="tag tag-func">Concept</span></td>
+  <td>External entry / no inbound edge</td>
+  <td>No direct outbound edge</td>
+  <td>Documentation node describing Admin: ver todas las facturas.</td>
+</tr>
+<tr>
+  <td>24</td>
   <td><code>code:bash (curl -s http://localhost:8080/api/facturacion \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
@@ -718,76 +743,52 @@ flowchart LR
   <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/facturacion \).</td>
 </tr>
 <tr>
-  <td>22</td>
-  <td><code>8. Cancelar reserva (libera la habitación y cancela factura)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Documentation node describing 8. Cancelar reserva (libera la habitación y cancela factura).</td>
-</tr>
-<tr>
-  <td>23</td>
-  <td><code>code:bash (curl -s -X PATCH http://localhost:8080/api/reservas/1/cancel)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Documentation node describing code:bash (curl -s -X PATCH http://localhost:8080/api/reservas/1/cancel).</td>
-</tr>
-<tr>
-  <td>24</td>
-  <td><code>code:json ({)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
-  <td><span class="tag tag-func">Concept</span></td>
-  <td>External entry / no inbound edge</td>
-  <td>No direct outbound edge</td>
-  <td>Documentation node describing code:json ({).</td>
-</tr>
-<tr>
   <td>25</td>
-  <td><code>9. Ver reservas por cliente</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><code>Plan para frontend con roles</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing 9. Ver reservas por cliente.</td>
+  <td>Documentation node describing Plan para frontend con roles.</td>
 </tr>
 <tr>
   <td>26</td>
-  <td><code>code:bash (curl -s http://localhost:8080/api/reservas/cliente/cliente1 )</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><code>code:http (Authorization: Bearer &lt;JWT&gt;)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/reservas/cliente/cliente1 ).</td>
+  <td>Documentation node describing code:http (Authorization: Bearer &lt;JWT&gt;).</td>
 </tr>
 <tr>
   <td>27</td>
-  <td><code>3. Listar habitaciones disponibles</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><code>code:http (X-Gateway-Token)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing 3. Listar habitaciones disponibles.</td>
+  <td>Documentation node describing code:http (X-Gateway-Token).</td>
 </tr>
 <tr>
   <td>28</td>
-  <td><code>code:bash (curl -s http://localhost:8080/api/habitaciones/disponibles \)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><code>Vista cliente</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing code:bash (curl -s http://localhost:8080/api/habitaciones/disponibles \).</td>
+  <td>Documentation node describing Vista cliente.</td>
 </tr>
 <tr>
   <td>29</td>
-  <td><code>code:json ([)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><code>Vista admin</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing code:json ([).</td>
+  <td>Documentation node describing Vista admin.</td>
 </tr>
 <tr>
   <td>30</td>
-  <td><code>3a. Crear habitación (admin)</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
+  <td><code>FeignInternalAuthConfig</code><br><small style="color:var(--muted)">API_FLOW_CURLS.md</small></td>
   <td><span class="tag tag-func">Concept</span></td>
   <td>External entry / no inbound edge</td>
   <td>No direct outbound edge</td>
-  <td>Documentation node describing 3a. Crear habitación (admin).</td>
+  <td>Documentation node describing FeignInternalAuthConfig.</td>
 </tr>
 </table>
 
@@ -796,12 +797,12 @@ flowchart LR
     <h4>Key Files</h4>
     <table style="width:100%;font-size:0.85rem;">
       <tr><th>File</th><th>Coverage</th></tr>
-      <tr><td><code>API_FLOW_CURLS.md</code></td><td>36 nodes</td></tr>
+      <tr><td><code>API_FLOW_CURLS.md</code></td><td>46 nodes</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Design Notes</h4>
-    <p>This section comes from graphify community clustering. Relationship summary: contains x35. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
+    <p>This section comes from graphify community clustering. Relationship summary: contains x52. The diagram prioritizes high-confidence calls or usage relationships; the table keeps the broader node inventory.</p>
   </div>
 </div>
 <hr>
@@ -812,18 +813,18 @@ flowchart LR
   <div class="card">
     <h4>Graph</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>Nodes</td><td>218</td></tr>
-      <tr><td>Edges</td><td>209</td></tr>
+      <tr><td>Nodes</td><td>260</td></tr>
+      <tr><td>Edges</td><td>261</td></tr>
       <tr><td>Hyperedges</td><td>0</td></tr>
-      <tr><td>Communities</td><td>36</td></tr>
+      <tr><td>Communities</td><td>39</td></tr>
       <tr><td>Documented Sections</td><td>2</td></tr>
     </table>
   </div>
   <div class="card">
     <h4>Edge Confidence</h4>
     <table style="width:100%;font-size:0.85rem;">
-      <tr><td>EXTRACTED</td><td>191</td></tr>
-      <tr><td>INFERRED</td><td>18</td></tr>
+      <tr><td>EXTRACTED</td><td>241</td></tr>
+      <tr><td>INFERRED</td><td>20</td></tr>
       <tr><td>AMBIGUOUS</td><td>0</td></tr>
     </table>
   </div>
@@ -831,7 +832,7 @@ flowchart LR
 
 <div style="text-align:center; padding:40px 0; color: var(--muted); font-size:0.9rem;">
   <p>backend — Architecture Documentation</p>
-  <p>Generated: 2026-06-25 19:12 UTC · graphify callflow-html</p>
+  <p>Generated: 2026-06-27 01:57 UTC · graphify callflow-html</p>
 </div>
 
 </div><!-- .container -->

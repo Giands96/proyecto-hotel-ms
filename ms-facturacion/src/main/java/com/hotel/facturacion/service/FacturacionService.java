@@ -49,6 +49,10 @@ public class FacturacionService {
 
     public List<Factura> listarTodas() { return repository.findAll(); }
 
+    public List<Factura> listarPorCliente(String username) {
+        return repository.findByClienteUsername(username);
+    }
+
     public Factura buscarPorReserva(Long reservaId) {
         return repository.findByReservaId(reservaId)
                 .orElseThrow(() -> new RuntimeException("Factura no encontrada"));

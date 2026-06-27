@@ -1,13 +1,18 @@
-# Graph Report - backend  (2026-06-25)
+# Graph Report - backend  (2026-06-26)
 
 ## Corpus Check
-- 51 files · ~3,984 words
+- 59 files · ~5,011 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 218 nodes · 209 edges · 36 communities (7 shown, 29 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.8)
+- 260 nodes · 261 edges · 39 communities (8 shown, 31 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
+
+## Graph Freshness
+- Built from commit: `46a0f6c8`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - [[_COMMUNITY_Community 0|Community 0]]
@@ -46,39 +51,45 @@
 - [[_COMMUNITY_Community 33|Community 33]]
 - [[_COMMUNITY_Community 34|Community 34]]
 - [[_COMMUNITY_Community 35|Community 35]]
+- [[_COMMUNITY_Community 36|Community 36]]
+- [[_COMMUNITY_Community 37|Community 37]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Flujo Completo del Proyecto — Hotel Reservas` - 13 edges
-2. `FacturacionService` - 8 edges
-3. `HabitacionController` - 8 edges
-4. `ReservaController` - 8 edges
-5. `ReservaService` - 8 edges
-6. `JwtAuthenticationFilter` - 7 edges
-7. `GlobalExceptionHandler` - 7 edges
-8. `FacturacionController` - 7 edges
-9. `HabitacionService` - 7 edges
-10. `GatewayFilter` - 6 edges
+1. `Flujo Completo del Proyecto — Hotel Reservas` - 14 edges
+2. `FacturacionService` - 9 edges
+3. `FacturacionController` - 8 edges
+4. `HabitacionController` - 8 edges
+5. `ReservaController` - 8 edges
+6. `ReservaService` - 8 edges
+7. `JwtAuthenticationFilter` - 7 edges
+8. `GlobalExceptionHandler` - 7 edges
+9. `GatewayFilter` - 7 edges
+10. `HabitacionService` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
 
-## Communities (36 total, 29 thin omitted)
+## Communities (39 total, 31 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.12
+Cohesion: 0.10
 Nodes (3): FacturacionController, FacturaRepository, FacturacionService
 
+### Community 1 - "Community 1"
+Cohesion: 0.10
+Nodes (3): HabitacionController, HabitacionRepository, HabitacionService
+
 ### Community 2 - "Community 2"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (4): FacturacionClient, ReservaController, ReservaRepository, ReservaService
 
 ### Community 4 - "Community 4"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (3): UsuarioRepository, JwtUtil, AuthService
 
 ### Community 6 - "Community 6"
-Cohesion: 0.08
-Nodes (25): 1. Registrar usuario, 2. Iniciar sesión (obtener JWT), 4. Crear reserva, 5. Generar factura, 6. Cobrar factura (marcar como PAGADA), 7. Ver facturas, 8. Cancelar reserva (libera la habitación y cancela factura), 9. Ver reservas por cliente (+17 more)
+Cohesion: 0.06
+Nodes (40): 1. Registrar usuario, 2. Iniciar sesión (obtener JWT), 4. Crear reserva, 5. Generar factura, 6. Cobrar factura (marcar como PAGADA), 7. Ver facturas, 8. Cancelar reserva (libera la habitación y cancela factura), 9. Ver reservas por cliente (+32 more)
 
 ### Community 29 - "Community 29"
 Cohesion: 0.40
@@ -88,27 +99,25 @@ Nodes (5): 3. Listar habitaciones disponibles, 3a. Crear habitación (admin), co
 Cohesion: 0.24
 Nodes (4): CorsConfig, JwtAuthenticationFilter, GlobalFilter, Ordered
 
-### Community 35 - "Community 35"
-Cohesion: 0.40
-Nodes (5): code:block18 (Registro ──> Login (JWT) ──> Ver habitaciones ──> Crear rese), code:bash (# Para no estar pegando el token todo el tiempo:), code:powershell (# En PowerShell:), Resumen del flujo completo, Variables de entorno útiles
-
 ## Knowledge Gaps
-- **33 isolated node(s):** `AuthResponse`, `LoginRequest`, `RegisterRequest`, `Usuario`, `ReservaDTO` (+28 more)
+- **32 isolated node(s):** `AuthResponse`, `LoginRequest`, `RegisterRequest`, `Usuario`, `ReservaDTO` (+27 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Flujo Completo del Proyecto — Hotel Reservas` connect `Community 6` to `Community 35`, `Community 29`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **Why does `HabitacionService` connect `Community 1` to `Community 3`?**
-  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Why does `Flujo Completo del Proyecto — Hotel Reservas` connect `Community 6` to `Community 29`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Why does `3. Listar habitaciones disponibles` connect `Community 29` to `Community 6`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **What connects `AuthResponse`, `LoginRequest`, `RegisterRequest` to the rest of the system?**
-  _33 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _32 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10276679841897234 - nodes in this community are weakly interconnected._
+- **Should `Community 1` be split into smaller, more focused modules?**
+  _Cohesion score 0.10476190476190476 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.09230769230769231 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09538461538461539 - nodes in this community are weakly interconnected._
 - **Should `Community 6` be split into smaller, more focused modules?**
-  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05731707317073171 - nodes in this community are weakly interconnected._

@@ -1,6 +1,7 @@
 package com.hotel.habitaciones.controller;
 
 import com.hotel.habitaciones.model.Habitacion;
+import com.hotel.habitaciones.security.RoleValidator;
 import com.hotel.habitaciones.service.HabitacionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -31,24 +32,43 @@ public class HabitacionController {
     }
 
     @PostMapping
-    public ResponseEntity<Habitacion> crear(@RequestBody Habitacion habitacion) {
+    public ResponseEntity<Habitacion> crear(
+            @RequestBody Habitacion habitacion,
+            @RequestHeader("X-Auth-Rol") String rol
+    ) {
+        RoleValidator.requireAdmin(rol);
         return ResponseEntity.ok(service.guardar(habitacion));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Habitacion> actualizar(@PathVariable Long id, @RequestBody Habitacion habitacion) {
+    public ResponseEntity<Habitacion> actualizar(
+            @PathVariable Long id,
+            @RequestBody Habitacion habitacion,
+            @RequestHeader("X-Auth-Rol") String rol
+    ) {
+        RoleValidator.requireAdmin(rol);
         habitacion.setId(id);
         return ResponseEntity.ok(service.guardar(habitacion));
     }
 
     @PatchMapping("/{id}/disponibilidad")
     public ResponseEntity<Habitacion> actualizarDisponibilidad(
-            @PathVariable Long id, @RequestParam boolean disponible) {
+            @PathVariable Long id,
+            @RequestParam boolean disponible,
+            @RequestHeader(value = "X-Auth-Rol", required = false) String rol
+    ) {
+        if (rol != null) {
+            RoleValidator.requireAdmin(rol);
+        }
         return ResponseEntity.ok(service.actualizarDisponibilidad(id, disponible));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(
+            @PathVariable Long id,
+            @RequestHeader("X-Auth-Rol") String rol
+    ) {
+        RoleValidator.requireAdmin(rol);
         service.eliminar(id);
         return ResponseEntity.noContent().build();
     }

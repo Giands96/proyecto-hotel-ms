@@ -38,4 +38,4 @@ management:
       exposure:
         include: health,info,circuitbreakers
 internal:
-  gateway-secret: ${INTERNAL_GATEWAY_SECRET:2pTsuZCxORl8nSwpq1VB1JS4Q0cccTw3QCHHI50MiVf}
+  gateway-secret: ${INTERNAL_GATEWAY_SECRET}

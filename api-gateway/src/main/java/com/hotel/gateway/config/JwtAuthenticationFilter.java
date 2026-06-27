@@ -44,7 +44,19 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
             return exchange.getResponse().setComplete();
         }
 
-        return chain.filter(exchange);
+        String username = jwtUtil.extractUsername(token);
+        String rol = jwtUtil.extractRol(token);
+
+        ServerWebExchange authenticatedExchange = exchange.mutate()
+                .request(builder -> builder.headers(headers -> {
+                    headers.remove("X-Auth-Username");
+                    headers.remove("X-Auth-Rol");
+                    headers.add("X-Auth-Username", username);
+                    headers.add("X-Auth-Rol", rol);
+                }))
+                .build();
+
+        return chain.filter(authenticatedExchange);
     }
 
     private boolean isPublicPath(String path) {

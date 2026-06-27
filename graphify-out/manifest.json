@@ -4,11 +4,6 @@
     "ast_hash": "2ab18ab9c5ab2c0ce7111b5b74482c17",
     "semantic_hash": ""
   },
-  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\config-server\\src\\main\\java\\com\\hotel\\config\\ConfigServerApplication.java": {
-    "mtime": 1781287849.6145055,
-    "ast_hash": "746e529c5629cc0a165add7d11969b8d",
-    "semantic_hash": ""
-  },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\eureka-server\\src\\main\\java\\com\\hotel\\eureka\\EurekaServerApplication.java": {
     "mtime": 1781288579.5360787,
     "ast_hash": "90dd7614f2ef6df7a35185f971d2a633",
@@ -50,18 +45,18 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\repository\\UsuarioRepository.java": {
-    "mtime": 1781287849.368371,
-    "ast_hash": "973c68aa55916d68aeeb7f8a70efc286",
+    "mtime": 1782519485.4854658,
+    "ast_hash": "27221c9a31103d59e9b92c0aab26dc92",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\security\\JwtUtil.java": {
-    "mtime": 1781287849.415846,
-    "ast_hash": "8ff94051785b6f110ee095e2780f990f",
+    "mtime": 1782522488.4670246,
+    "ast_hash": "57267ff62640eb695dc1732719c15e5c",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\security\\SecurityConfig.java": {
-    "mtime": 1781587987.5435443,
-    "ast_hash": "bd67651b39d876c0733ac2d64a3e3dbd",
+    "mtime": 1782520285.1800878,
+    "ast_hash": "bb37a3e9e826059d95de5319b57d0ec0",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\service\\AuthService.java": {
@@ -80,8 +75,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\controller\\FacturacionController.java": {
-    "mtime": 1782053386.1360042,
-    "ast_hash": "68134b138d844af07a58f1dfd96aadbf",
+    "mtime": 1782525183.8982985,
+    "ast_hash": "da1f98683ddc75a51f087c7a96de729e",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\exception\\GlobalExceptionHandler.java": {
@@ -95,13 +90,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\repository\\FacturaRepository.java": {
-    "mtime": 1781287849.5147185,
-    "ast_hash": "343aefc380e1c78a13baee8135617f3b",
+    "mtime": 1782525181.443321,
+    "ast_hash": "b427ab5503aefec218055c76f89cbb97",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\service\\FacturacionService.java": {
-    "mtime": 1782053381.8959363,
-    "ast_hash": "6ece8e10b81f77e38145d259035268f8",
+    "mtime": 1782525182.7330768,
+    "ast_hash": "01d58d65c24ae36cfc2b297616f7f518",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-habitaciones\\src\\main\\java\\com\\hotel\\habitaciones\\HabitacionesApplication.java": {
@@ -110,8 +105,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-habitaciones\\src\\main\\java\\com\\hotel\\habitaciones\\controller\\HabitacionController.java": {
-    "mtime": 1781587979.6327815,
-    "ast_hash": "b46b34cb05719ef48adabd008a0fa16a",
+    "mtime": 1782523782.9957516,
+    "ast_hash": "6b9bfd77b4a4336b1db5f83cc06afb0a",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-habitaciones\\src\\main\\java\\com\\hotel\\habitaciones\\exception\\GlobalExceptionHandler.java": {
@@ -175,12 +170,12 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\controller\\ReservaController.java": {
-    "mtime": 1781587979.6438928,
-    "ast_hash": "352f8b826e2e524b31f2fbd04783352e",
+    "mtime": 1782523784.2685692,
+    "ast_hash": "c2d2d181fb2b857b0fd1288376522bd9",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\dto\\ReservaRequest.java": {
-    "mtime": 1781287849.1220176,
+    "mtime": 1782521861.2592602,
     "ast_hash": "55d35f2c13eb37033cb649440eb51c29",
     "semantic_hash": ""
   },
@@ -200,23 +195,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\service\\ReservaService.java": {
-    "mtime": 1782053391.8117223,
+    "mtime": 1782521908.6527555,
     "ast_hash": "c4558991774329d1fe7289178d639b18",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\api-gateway\\src\\main\\resources\\application.yml": {
-    "mtime": 1781827049.5641243,
-    "ast_hash": "e61b51300c6548fe40f12297832e737a",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\config-server\\src\\main\\resources\\application.yml": {
-    "mtime": 1781287849.6333761,
-    "ast_hash": "0a5ac582d95459ceb6f70ac3bca0cc70",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\config-server\\src\\main\\resources\\config\\ms-auth.yml": {
-    "mtime": 1781287849.644846,
-    "ast_hash": "e0e259bbc31ab87eb80bbdf870b1b38a",
+    "mtime": 1782522493.641018,
+    "ast_hash": "9547a74ef5be250f795e3f8e5080d59b",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\eureka-server\\src\\main\\resources\\application.yml": {
@@ -230,23 +215,23 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\resources\\application.yml": {
-    "mtime": 1781827095.1337826,
-    "ast_hash": "18f994b5b71b9bae52353e6c6a0df38d",
+    "mtime": 1782434213.7651653,
+    "ast_hash": "c0c8cc10a1ecc9044511005edf461cab",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-habitaciones\\src\\main\\resources\\application.yml": {
-    "mtime": 1781827523.106769,
-    "ast_hash": "0ffa9f1362ecc09ed0995d2c6c2a0233",
+    "mtime": 1782434212.6888871,
+    "ast_hash": "30cc9f9fea6c2365057e741e28373d4f",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-notificaciones\\src\\main\\resources\\application.yml": {
-    "mtime": 1781827603.6295388,
-    "ast_hash": "3b17e1738adc62656f698c279147ef65",
+    "mtime": 1782434214.839936,
+    "ast_hash": "143a670410af24b165ab9530ef32e5c0",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\resources\\application.yml": {
-    "mtime": 1781827527.8799393,
-    "ast_hash": "4d58c4edd89f8d2277f223516646da9c",
+    "mtime": 1782434211.5556347,
+    "ast_hash": "8e71a1243f7dee755eebc17750290ac1",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\api-gateway\\src\\main\\java\\com\\hotel\\gateway\\config\\CorsConfig.java": {
@@ -255,13 +240,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\api-gateway\\src\\main\\java\\com\\hotel\\gateway\\config\\JwtAuthenticationFilter.java": {
-    "mtime": 1781807669.1319778,
-    "ast_hash": "4057b74e8b27719a4422d5fb9d251857",
+    "mtime": 1782523740.7565973,
+    "ast_hash": "51bd4e8a2f41f9a9a48e5d84790a8413",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\api-gateway\\src\\main\\java\\com\\hotel\\gateway\\config\\JwtUtil.java": {
-    "mtime": 1781916777.2437336,
-    "ast_hash": "d36830d3e71666567dea48d850e45441",
+    "mtime": 1782523739.4310844,
+    "ast_hash": "728c9317118a5548d30ecc03042f0e45",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\api-gateway\\src\\main\\java\\com\\hotel\\gateway\\config\\SecurityConfig.java": {
@@ -275,28 +260,73 @@
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\gateway\\GatewayFilter.java": {
-    "mtime": 1781827219.6280744,
-    "ast_hash": "7b41731764b75f2a943665810111b243",
+    "mtime": 1782524454.5735455,
+    "ast_hash": "d6258b28c2efd17e8a939d6855d2b497",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-habitaciones\\src\\main\\java\\com\\hotel\\habitaciones\\gateway\\GatewayFilter.java": {
-    "mtime": 1781827469.610697,
-    "ast_hash": "4b55e6d744e62f8239085666c9472afc",
+    "mtime": 1782434180.3879874,
+    "ast_hash": "a36832c8556bde758a07b045ee30502b",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-notificaciones\\src\\main\\java\\com\\hotel\\notificaciones\\gateway\\GatewayFilter.java": {
-    "mtime": 1781827617.4103537,
-    "ast_hash": "ffaf205fb371877216be8dfa69ade47c",
+    "mtime": 1782434182.7389107,
+    "ast_hash": "fe66dfdd555e7c4f5bd80a8067f0be0f",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\gateway\\GatewayFilter.java": {
-    "mtime": 1781827501.6438172,
-    "ast_hash": "8c2c5616d1e442903f6bf1ea80a2c4e2",
+    "mtime": 1782434178.9760587,
+    "ast_hash": "32f6e5d55ceddf620135146ebeca8227",
     "semantic_hash": ""
   },
   "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\API_FLOW_CURLS.md": {
-    "mtime": 1782414744.9818747,
-    "ast_hash": "4ca2d96b9a3d9cc132ff89f6dfea2df1",
+    "mtime": 1782525224.6240833,
+    "ast_hash": "922a242ede07d2581c6026d03a6558e4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\controller\\UserController.java": {
+    "mtime": 1782522491.57438,
+    "ast_hash": "eb40eca38029bae5c5c3368bd78274b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\dto\\UsuarioResponse.java": {
+    "mtime": 1782519417.8522305,
+    "ast_hash": "a01628724ae9639590409ccc74664cc0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-auth\\src\\main\\java\\com\\hotel\\auth\\service\\UsuarioService.java": {
+    "mtime": 1782522490.1086977,
+    "ast_hash": "a7a09ad452bd154a344715af8ff98af3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\config\\FeignInternalAuthConfig.java": {
+    "mtime": 1782524760.3054261,
+    "ast_hash": "213ae70d062c0ac37e8f0164f3679d72",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-facturacion\\src\\main\\java\\com\\hotel\\facturacion\\security\\RoleValidator.java": {
+    "mtime": 1782523805.9623137,
+    "ast_hash": "cd6bab66a850ceef479b617fc0aaa02b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-habitaciones\\src\\main\\java\\com\\hotel\\habitaciones\\security\\RoleValidator.java": {
+    "mtime": 1782523744.9214766,
+    "ast_hash": "987c308fc4c78dde966a816fa6b446b0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\client\\UserControllerClient.java": {
+    "mtime": 1782520178.8402822,
+    "ast_hash": "1a9955ebe425df7da077f8cfa79c5708",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\config\\FeignInternalAuthConfig.java": {
+    "mtime": 1782443471.3629527,
+    "ast_hash": "3b2243f488252482ae26643b61c6fff5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\User\\Downloads\\hotel-reservas-v2-completo\\backend\\ms-reservas\\src\\main\\java\\com\\hotel\\reservas\\security\\RoleValidator.java": {
+    "mtime": 1782523746.8482552,
+    "ast_hash": "a26e7b83ee13ae9a974e1547d9d0e28d",
     "semantic_hash": ""
   }
 }

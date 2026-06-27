@@ -36,6 +36,7 @@ public class ReservaService {
             throw new RuntimeException("La habitación no está disponible");
         }
 
+
         long noches = ChronoUnit.DAYS.between(request.getFechaIngreso(), request.getFechaSalida());
         BigDecimal precioTotal = habitacion.getPrecioPorNoche().multiply(BigDecimal.valueOf(noches));
 

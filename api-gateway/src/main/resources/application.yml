@@ -15,26 +15,31 @@ spring:
               predicates:
                 - Path=/api/auth/**
 
+            - id: ms-auth-users
+              uri: lb://MS-AUTH
+              predicates:
+                - Path=/api/users/**
+
             - id: ms-habitaciones
               uri: lb://MS-HABITACIONES
               predicates:
                 - Path=/api/habitaciones/**
               filters:
-                - AddRequestHeader=X-Gateway-Token, ${INTERNAL_GATEWAY_TOKEN:2pTsuZCxORl8nSwpq1VB1JS4Q0cccTw3QCHHI50MiVf}
+                - AddRequestHeader=X-Gateway-Token, ${INTERNAL_GATEWAY_TOKEN}
 
             - id: ms-reservas
               uri: lb://MS-RESERVAS
               predicates:
                 - Path=/api/reservas/**
               filters:
-                - AddRequestHeader=X-Gateway-Token, ${INTERNAL_GATEWAY_TOKEN:2pTsuZCxORl8nSwpq1VB1JS4Q0cccTw3QCHHI50MiVf}
+                - AddRequestHeader=X-Gateway-Token, ${INTERNAL_GATEWAY_TOKEN}
 
             - id: ms-facturacion
               uri: lb://MS-FACTURACION
               predicates:
                 - Path=/api/facturacion/**
               filters:
-                - AddRequestHeader=X-Gateway-Token, ${INTERNAL_GATEWAY_TOKEN:2pTsuZCxORl8nSwpq1VB1JS4Q0cccTw3QCHHI50MiVf}
+                - AddRequestHeader=X-Gateway-Token, ${INTERNAL_GATEWAY_TOKEN}
 
 eureka:
   client:
